@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CROSS ME — Bridge Crossing Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <main class="main-panel">
+
+      <!-- ==================== HOME SCREEN ==================== -->
+      <section id="home-screen" class="screen screen--home" aria-label="Home Screen">
+        <div class="home-header">
+          <div class="title-banner">CROSS ME</div>
+          <p class="home-subtitle">BRIDGE CROSSING CHALLENGE</p>
+        </div>
+
+        <!-- Simple Cartoon Bridge Illustration -->
+        <div class="home-illustration" aria-hidden="true">
+          <svg viewBox="0 0 420 150" class="home-svg">
+            <!-- Sky & Water -->
+            <rect x="0" y="96" width="420" height="54" rx="10" fill="#38bdf8"/>
+            <path d="M 30 116 Q 50 110 70 116 T 110 116 M 280 124 Q 300 118 320 124 T 360 124" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Left & Right Banks -->
+            <rect x="0" y="82" width="110" height="68" rx="8" fill="#9c6644" stroke="#1b2a4a" stroke-width="2.5"/>
+            <rect x="0" y="76" width="110" height="14" rx="6" fill="#4ade80" stroke="#1b2a4a" stroke-width="2.5"/>
+            <rect x="310" y="82" width="110" height="68" rx="8" fill="#9c6644" stroke="#1b2a4a" stroke-width="2.5"/>
+            <rect x="310" y="76" width="110" height="14" rx="6" fill="#4ade80" stroke="#1b2a4a" stroke-width="2.5"/>
+            <!-- Bridge Planks -->
+            <rect x="104" y="78" width="212" height="14" rx="4" fill="#fb923c" stroke="#1b2a4a" stroke-width="2.5"/>
+            <line x1="134" y1="78" x2="134" y2="92" stroke="#1b2a4a" stroke-width="2"/>
+            <line x1="164" y1="78" x2="164" y2="92" stroke="#1b2a4a" stroke-width="2"/>
+            <line x1="194" y1="78" x2="194" y2="92" stroke="#1b2a4a" stroke-width="2"/>
+            <line x1="224" y1="78" x2="224" y2="92" stroke="#1b2a4a" stroke-width="2"/>
+            <line x1="254" y1="78" x2="254" y2="92" stroke="#1b2a4a" stroke-width="2"/>
+            <line x1="284" y1="78" x2="284" y2="92" stroke="#1b2a4a" stroke-width="2"/>
+            <!-- Cartoon Characters -->
+            <!-- P1 on left bank -->
+            <g transform="translate(55, 36)">
+              <rect x="6" y="26" width="5" height="14" rx="2" fill="#1b2a4a"/>
+              <rect x="15" y="26" width="5" height="14" rx="2" fill="#1b2a4a"/>
+              <rect x="3" y="15" width="20" height="15" rx="6" fill="#3b82f6" stroke="#1b2a4a" stroke-width="2"/>
+              <circle cx="13" cy="9" r="9" fill="#fde68a" stroke="#1b2a4a" stroke-width="2"/>
+              <circle cx="10" cy="8" r="1.5" fill="#1b2a4a"/>
+              <circle cx="16" cy="8" r="1.5" fill="#1b2a4a"/>
+              <path d="M 10 12 Q 13 15 16 12" stroke="#1b2a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- Heavy P5 in orange -->
+            <g transform="translate(190, 32)">
+              <rect x="6" y="30" width="7" height="14" rx="2" fill="#1b2a4a"/>
+              <rect x="19" y="30" width="7" height="14" rx="2" fill="#1b2a4a"/>
+              <rect x="1" y="14" width="30" height="20" rx="8" fill="#f97316" stroke="#1b2a4a" stroke-width="2.2"/>
+              <circle cx="16" cy="9" r="10" fill="#fde68a" stroke="#1b2a4a" stroke-width="2"/>
+              <circle cx="12.5" cy="8" r="1.6" fill="#1b2a4a"/>
+              <circle cx="19.5" cy="8" r="1.6" fill="#1b2a4a"/>
+              <path d="M 12 12 Q 16 15 20 12" stroke="#1b2a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="home-description">
+          Seven people need to cross a fragile bridge. Manage the Queue and Stack carefully to get everyone across safely.
+        </p>
+
+        <div class="home-dsa-info">
+          <div class="info-pill info-pill--queue">
+            <strong>QUEUE (FIFO)</strong>
+            <span>First In, First Out line waiting to cross</span>
+          </div>
+          <div class="info-pill info-pill--stack">
+            <strong>STACK (LIFO)</strong>
+            <span>Last In, First Out temporary holding zone</span>
+          </div>
+        </div>
+
+        <div class="home-actions">
+          <button id="btn-play" class="arcade-btn arcade-btn--green" type="button">PLAY GAME</button>
+          <button id="btn-how-to-play" class="arcade-btn arcade-btn--purple" type="button">HOW TO PLAY</button>
+        </div>
+      </section>
+
+      <!-- ==================== HOW TO PLAY SCREEN ==================== -->
+      <section id="howto-screen" class="screen screen--howto" aria-label="How To Play" hidden>
+        <div class="top-bar">
+          <button id="btn-howto-home" class="mini-btn" type="button">&larr; HOME SCREEN</button>
+          <div class="title-banner title-banner--sm">HOW TO PLAY</div>
+          <button id="btn-howto-play" class="mini-btn mini-btn--green" type="button">PLAY GAME &rarr;</button>
+        </div>
+
+        <div class="howto-grid">
+          <div class="howto-card">
+            <h3>QUEUE (FIFO)</h3>
+            <p><strong>First In, First Out.</strong> The person at the <code>FRONT</code> gets the first turn to cross or be moved.</p>
+          </div>
+          <div class="howto-card">
+            <h3>STACK (LIFO)</h3>
+            <p><strong>Last In, First Out.</strong> Temporary side storage. The most recently pushed person is removed first.</p>
+          </div>
+          <div class="howto-card">
+            <h3>ACTION BUTTONS</h3>
+            <ul class="howto-list">
+              <li><span class="tag tag--cross">CROSS</span> Allows the front person in the Queue to cross the bridge.</li>
+              <li><span class="tag tag--push">PUSH</span> Moves the front person from the Queue into the Stack.</li>
+              <li><span class="tag tag--pop">POP</span> Removes the top person from the Stack into Holding.</li>
+              <li><span class="tag tag--rear">REAR</span> Adds the person in Holding to the back of the Queue.</li>
+            </ul>
+          </div>
+          <div class="howto-card">
+            <h3>BRIDGE HEALTH &amp; HEAVY PERSON</h3>
+            <p>Normal crossing (P1–P4, P6–P7) costs <strong>5%</strong> health (+10 pts).<br>
+               Heavy person <strong>P5</strong> crossing costs <strong>50%</strong> health (+25 pts).</p>
+            <p class="howto-tip"><strong>Strategy Tip:</strong> Use <code>PUSH</code> when P5 reaches the front, let P6 &amp; P7 cross, then <code>POP</code> and <code>REAR</code> P5 to cross last for a <strong>+50 bonus</strong>!</p>
+          </div>
+        </div>
+
+        <div class="howto-example">
+          <span class="example-label">EXAMPLE FLOW:</span>
+          <span class="example-step">Queue: [P5, P6, P7]</span> &rarr;
+          <span class="example-step">PUSH P5</span> &rarr;
+          <span class="example-step">Stack: [P5]</span> &rarr;
+          <span class="example-step">CROSS P6, P7</span> &rarr;
+          <span class="example-step">POP &rarr; REAR P5</span> &rarr;
+          <span class="example-step">CROSS P5</span>
+        </div>
+      </section>
+
+      <!-- ==================== MAIN GAME SCREEN ==================== -->
+      <section id="game-screen" class="screen screen--game" aria-label="Game Screen" hidden>
+        <!-- TOP BAR -->
+        <header class="top-bar">
+          <button id="btn-home" class="mini-btn" type="button">HOME SCREEN</button>
+          <div class="title-banner">CROSS ME</div>
+          <div class="top-right-controls">
+            <div class="score-pill">SCORE: <span id="score-value">0</span></div>
+            <button id="btn-reset" class="mini-btn mini-btn--orange" type="button">RESET</button>
+          </div>
+        </header>
+
+        <!-- MIDDLE ROW: BRIDGE SCENE + STACK PANEL -->
+        <div class="game-middle">
+          <!-- CENTER: BRIDGE SCENE -->
+          <div class="bridge-column">
+            <!-- Health Bar -->
+            <div class="health-bar-card">
+              <div class="health-label">
+                <span class="heart-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path d="M12 21s-7.5-4.8-9.8-9.2C.4 8.3 2.5 4.5 6.3 4.2c2.2-.2 4.2 1 5.7 2.8 1.5-1.8 3.5-3 5.7-2.8 3.8.3 5.9 4.1 4.1 7.6C19.5 16.2 12 21 12 21z" fill="#ef4444" stroke="#1b2a4a" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span>BRIDGE HEALTH</span>
+              </div>
+              <div class="health-track">
+                <div id="health-fill" class="health-fill health-fill--high" style="width: 100%;"></div>
+              </div>
+              <span id="health-text" class="health-percent">100%</span>
+            </div>
+
+            <!-- Illustrated Bridge Scene -->
+            <div id="bridge-scene" class="bridge-scene">
+              <!-- Sky & Clouds -->
+              <div class="cloud cloud--1"></div>
+              <div class="cloud cloud--2"></div>
+
+              <!-- Left Bank (Waiting) -->
+              <div class="bank bank--left">
+                <div class="grass"></div>
+                <div class="bank-label">WAITING (<span id="waiting-count">7</span>)</div>
+                <div id="left-bank-chars" class="bank-chars"></div>
+              </div>
+
+              <!-- Water & Animated Waves -->
+              <div class="river">
+                <div class="wave wave--1"></div>
+                <div class="wave wave--2"></div>
+                <div class="wave wave--3"></div>
+              </div>
+
+              <!-- Wooden Bridge -->
+              <div id="wooden-bridge" class="wooden-bridge">
+                <div class="plank"></div>
+                <div class="plank"></div>
+                <div class="plank"></div>
+                <div class="plank"></div>
+                <div class="plank"></div>
+                <div class="plank"></div>
+                <div class="plank"></div>
+                <div class="plank"></div>
+              </div>
+
+              <!-- Crossing Character Slot -->
+              <div id="crossing-actor" class="crossing-actor" hidden></div>
+
+              <!-- Right Bank (Crossed) -->
+              <div class="bank bank--right">
+                <div class="grass"></div>
+                <div class="bank-label">CROSSED (<span id="crossed-count">0</span>/7)</div>
+                <div id="right-bank-chars" class="bank-chars"></div>
+              </div>
+            </div>
+
+            <!-- Feedback / Hint Banner -->
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+              Ready! Press CROSS to send P1 across the bridge.
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE: STACK (LIFO) PANEL + ACTION BUTTONS -->
+          <aside class="stack-column">
+            <div class="panel-box stack-panel">
+              <div class="panel-heading">
+                <span>STACK (LIFO)</span>
+                <span id="stack-top-label" class="top-tag">TOP: NONE</span>
+              </div>
+
+              <div id="stack-container" class="stack-container">
+                <div class="stack-empty">EMPTY</div>
+              </div>
+
+              <!-- Temporary Holding Area after POP -->
+              <div class="holding-box">
+                <span class="holding-label">HOLDING:</span>
+                <div id="holding-slot" class="holding-slot">NONE</div>
+              </div>
+
+              <p id="heavy-hint" class="heavy-hint">
+                P5 is <strong>HEAVY</strong> (-50% health). Push P5 to Stack before crossing!
+              </p>
+            </div>
+
+            <!-- 4 ACTION BUTTONS -->
+            <div class="action-buttons">
+              <button id="btn-cross" class="arcade-btn arcade-btn--cross" type="button">CROSS</button>
+              <button id="btn-push" class="arcade-btn arcade-btn--push" type="button">PUSH</button>
+              <button id="btn-pop" class="arcade-btn arcade-btn--pop" type="button">POP</button>
+              <button id="btn-rear" class="arcade-btn arcade-btn--rear" type="button">REAR</button>
+            </div>
+
+            <!-- Operation History -->
+            <div class="panel-box history-panel">
+              <div class="panel-heading">
+                <span>OPERATION LOG</span>
+              </div>
+              <ul id="op-history" class="op-history"></ul>
+            </div>
+          </aside>
+        </div>
+
+        <!-- BOTTOM: QUEUE (FIFO) SECTION -->
+        <section class="panel-box queue-section" aria-label="Queue Visualization">
+          <div class="queue-header">
+            <span class="queue-title">QUEUE (FIFO)</span>
+            <span class="queue-legend">
+              Normal: <strong>-5%</strong> health &bull; <span class="legend-heavy">P5 HEAVY: -50%</span> health
+            </span>
+          </div>
+          <div class="queue-track">
+            <span class="queue-arrow queue-arrow--front">FRONT &rarr;</span>
+            <div id="queue-list" class="queue-list"></div>
+            <span class="queue-arrow queue-arrow--rear">&larr; REAR</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== WIN OVERLAY ==================== -->
+      <div id="win-overlay" class="modal-overlay" role="dialog" aria-modal="true" hidden>
+        <div class="result-card result-card--win">
+          <h2 class="result-title">BRIDGE CROSSED!</h2>
+          <p class="result-sub">ALL 7 PEOPLE ARE SAFE!</p>
+          <div class="result-stats">
+            <div class="result-row"><span>Final Score</span><strong id="win-score">0</strong></div>
+            <div class="result-row"><span>Stack Bonus</span><strong id="win-bonus">+0</strong></div>
+            <div class="result-row"><span>Final Bridge Health</span><strong id="win-health">20%</strong></div>
+            <div class="result-row"><span>Successful Crossings</span><strong id="win-crossed">7 / 7</strong></div>
+          </div>
+          <div class="result-actions">
+            <button id="btn-win-again" class="arcade-btn arcade-btn--green" type="button">PLAY AGAIN</button>
+            <button id="btn-win-menu" class="arcade-btn arcade-btn--purple" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== GAME OVER OVERLAY ==================== -->
+      <div id="gameover-overlay" class="modal-overlay" role="dialog" aria-modal="true" hidden>
+        <div class="result-card result-card--lose">
+          <h2 class="result-title">BRIDGE BROKEN!</h2>
+          <p class="result-sub">The bridge could not hold the weight.</p>
+          <div class="result-stats">
+            <div class="result-row"><span>Final Score</span><strong id="lose-score">0</strong></div>
+            <div class="result-row"><span>People Crossed</span><strong id="lose-crossed">0 / 7</strong></div>
+            <div class="result-row"><span>Remaining Health</span><strong id="lose-health">0%</strong></div>
+            <div class="result-row"><span>People Still Waiting</span><strong id="lose-waiting">7</strong></div>
+          </div>
+          <div class="result-actions">
+            <button id="btn-lose-again" class="arcade-btn arcade-btn--orange" type="button">TRY AGAIN</button>
+            <button id="btn-lose-menu" class="arcade-btn arcade-btn--purple" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
